@@ -1,13 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Task } from './tasks.model';
+import { Task, TaskPriority } from './tasks.model';
 
 @Injectable()
 export class TasksService {
     private tasks: Task[] = [];
     private idCounter = 1;
 
-    createTask(title: string, description: string): Task {
-        const newTask = { id: this.idCounter++, title, description };
+    createTask(title: string, description: string, priority: TaskPriority): Task {
+        const newTask = { id: this.idCounter++, title, description, priority };
         this.tasks.push(newTask);
         return newTask;
     }
@@ -22,10 +22,11 @@ export class TasksService {
         return task
     }
 
-    updateTask(id: number, title?: string, description?: string): Task {
+    updateTask(id: number, title?: string, description?: string, priority?: TaskPriority): Task {
         const task = this.getTaskById(id);
         task.title = title ?? task.title;
         task.description = description ?? task.description;
+        task.priority = priority ?? task.priority;
         return task;
     }
 
